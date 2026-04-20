@@ -755,7 +755,7 @@
   }
 
   function closeAllModals() {
-    for (const id of ["browserModal", "editorModal"]) {
+    for (const id of ["browserModal", "editorModal", "helpModal"]) {
       byId(id).setAttribute("hidden", "");
       byId(id).setAttribute("aria-hidden", "true");
     }
@@ -1022,6 +1022,9 @@
         break;
       case "open-editor":
         openEditor();
+        break;
+      case "open-help":
+        openModal("helpModal");
         break;
       case "close-modal":
         closeAllModals();
